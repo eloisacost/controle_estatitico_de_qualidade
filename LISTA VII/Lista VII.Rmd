@@ -1,0 +1,171 @@
+---
+title: "Lista - VII"
+subtitle: "Controle Estatístico de Qualidade"
+author: "Eloísa da Silva Costa"
+date: ""
+output: 
+  html_document:
+    theme: cosmo
+    toc: false
+    toc_float: false
+---
+--- 
+
+#### Questão 1: Gráficos de Controle para Teor de Ferro (Fe)
+
+**Objetivo:** Construir os gráficos de controle de medidas individuais e amplitude móvel considerando os dados do teor de ferro em 30 amostras.
+
+--- 
+
+##### 1.1 Código e Geração dos Gráficos
+
+```{r, include=TRUE, echo=TRUE, message=FALSE, warning=FALSE}
+
+# Carregando o pacote qcc
+library(qcc)
+
+# Dados de Teor de Ferro (Fe) das 30 amostras
+fe_data <- c(0.169, 0.200, 0.192, 0.183, 0.185, 0.201, 0.175, 0.168, 0.205, 0.193, 
+             0.201, 0.194, 0.158, 0.195, 0.180, 0.177, 0.206, 0.168, 0.174, 0.184, 
+             0.210, 0.195, 0.180, 0.202, 0.206, 0.180, 0.207, 0.192, 0.170, 0.191)
+
+# Gráfico de Medidas Individuais 
+grafico_i <- qcc(fe_data, type = "xbar.one", 
+                 title = "Gráfico de Medidas Individuais - Teor de Fe",
+                 xlab = "Amostra", ylab = "Teor de Fe")
+
+# Gráfico de Amplitude Móvel
+pares_fe <- cbind(fe_data[-length(fe_data)], fe_data[-1])
+grafico_mr <- qcc(pares_fe, type = "R", 
+                  title = "Gráfico de Amplitude Móvel - Teor de Fe",
+                  xlab = "Amostra (Pares Móveis)", ylab = "Amplitude Móvel")
+```
+
+##### 1.2 Conclusão Teórica
+
+Para avaliar a estabilidade do teor de ferro (Fe) nas 30 amostras, construiu-se inicialmente O Gráfico de Medidas Individuais. Como a variabilidade do processo é estável, os limites calculados para as medidas individuais são válidos. Observando o gráfico, nota-se que todos os valores do teor de ferro flutuam aleatoriamente em torno da linha central, sem ultrapassar os limites superior e inferior. 
+
+Em seguida, analisou-se o o Gráfico de Amplitude Móvel. A análise deste gráfico permite verificar se a variabilidade do processo entre amostras consecutivas é estável. Observa-se que todos os pontos de amplitude móvel encontram-se dentro dos limites de controle (LIC e LSC), indicando que a dispersão do processo está sob controle estatístico.
+
+**Conclusão:** Não há evidências de causas especiais atuando no processo. O teor de ferro nas amostras varia apenas em função de causas comuns, caracterizando um processo previsível e sob controle estatístico.
+
+---
+
+#### Questão 2: Controle de Proporção de Defeitos (Substratos Cerâmicos)
+
+**Objetivo:** Monitorar a proporção de unidades defeituosas produzidas ao longo do tempo em amostras sucessivas de tamanho $n=100$.
+
+--- 
+
+##### 2.1 e 2.2 e 2.3 - Construção do Gráfico de Controle p (calcula média e limites)
+
+```{r, include=TRUE, echo=TRUE, message=FALSE, warning=FALSE}
+
+# Dados: Número de defeitos em 20 amostras
+defeitos <- c(44, 48, 32, 50, 29, 31, 46, 52, 44, 48, 
+              36, 52, 35, 41, 42, 30, 46, 38, 26, 30)
+
+# Tamanho de cada amostra (n=100)
+n_amostra <- rep(100, 20)
+
+# Construção do Gráfico de Controle p
+grafico_p <- qcc(defeitos, sizes = n_amostra, type = "p", 
+                 title = "Gráfico de Controle p - Proporção de Defeitos",
+                 xlab = "Amostra", ylab = "Proporção de Defeitos")
+
+# Exibindo os valores da Proporção Média e Limites de Controle no console
+cat("\n1. Proporção média de defeitos do processo (p-bar):", grafico_p$center)
+cat("\n2. Limites de Controle:")
+cat("\n   Limite Inferior (LIC):", grafico_p$limits[1, 1])
+cat("\n   Limite Superior (LSC):", grafico_p$limits[1, 2], "\n")
+
+```
+
+##### Determinando os valores da proporção média e limites de controle
+
+Com base na inspeção das 20 amostras, a proporção média de defeitos do processo foi calculada em $\bar{p} = 0,40$ (40%). Os limites de controle a $3\sigma$ foram estabelecidos em $LIC = 0,253$ e $LSC = 0,547$. 
+
+Ao plotar o Gráfico $p$, observa-se que a proporção de defeitos em todas as amostras individuais varia estritamente dentro do intervalo definido pelos limites de controle. Não são observados padrões não aleatórios. 
+
+**Conclusão:** O processo de fabricação dos substratos cerâmicos encontra-se sob controle estatístico. A variação observada é inerente ao processo e decorrente apenas de causas comuns.
+
+##### 2.4 - Análise do processo
+
+```{r, include=TRUE, echo=TRUE, message=FALSE, warning=FALSE}
+
+# O qcc verifica automaticamente se há pontos fora de controle.
+# Podemos acessar isso através de grafico_p$violations
+
+if(length(grafico_p$violations$beyond.limits) == 0) {
+  cat("\n4. Conclusão: Não há pontos fora dos limites. O processo encontra-se sob controle estatístico.\n")
+} else {
+  cat("\n4. Conclusão: O processo apresenta pontos fora de controle estatístico.\n")
+}
+
+```
+
+##### 2.5 e 2.6 - Construção da tabela e do gráfico da Curva Característica de Operação (CO)
+
+```{r, include=TRUE, echo=TRUE, message=FALSE, warning=FALSE}
+# TABELA DA CURVA CO 
+
+# 1. Tamanho da amostra (n).
+
+n <- 50 
+
+# 2. Sequência de proporções de defeitos (p) 
+p_valores <- seq(0.01, 0.50, by = 0.02) 
+
+# 3. Calculando as parcelas individuais (Probabilidade Acumulada da Binomial)
+prob_ate_18 <- pbinom(18, size = n, prob = p_valores) # P(D <= 18)
+prob_ate_1  <- pbinom(1,  size = n, prob = p_valores) # P(D <= 1)
+
+# 4. Calculando o Erro Tipo II (Beta)
+beta <- prob_ate_18 - prob_ate_1
+
+# 5. Montando a Tabela Final 
+tabela_completa <- data.frame(
+  p = p_valores,
+  `P(D <= 18)` = prob_ate_18,
+  `P(D <= 1)` = prob_ate_1,
+  `Beta` = beta,
+  check.names = FALSE 
+)
+
+# 6. Exibindo a tabela 
+tabela_completa[-1] <- round(tabela_completa[-1], 4)
+print(tabela_completa)
+
+```
+
+```{r, include=TRUE, echo=TRUE, message=FALSE, warning=FALSE}
+
+# 1. Definindo os parâmetros
+n <- 100 
+LSC_p <- 0.5469
+LIC_p <- 0.2530
+
+limite_sup_D <- floor(n * LSC_p) 
+limite_inf_D <- floor(n * LIC_p) 
+
+# 2. No eixo X (de 0.15 a 0.65) para quebrar a ilusão da Normal
+p_valores <- seq(0.20, 0.67, by = 0.005)
+
+# 3. Calculando o Erro Tipo II (Beta)
+beta <- pbinom(limite_sup_D, size = n, prob = p_valores) - 
+  pbinom(limite_inf_D, size = n, prob = p_valores)
+
+# 4. Plotando o Gráfico
+plot(p_valores, beta, 
+     type = "l", col = "purple", lwd = 3,
+     main = "Função Característica de Operação (Gráfico p)",
+     xlab = "Fração não conforme (p)",
+     ylab = expression(paste("(", beta, ")")),
+     las = 1, panel.first = grid())
+
+```
+
+O gráfico da Curva CO demonstra a capacidade de detecção do Gráfico de Controle $p$. Observa-se que a probabilidade de cometer o Erro Tipo II ($\beta$) é máxima quando o processo opera próximo à sua média central, indicando menor sensibilidade a pequenos desvios. 
+
+--- 
+

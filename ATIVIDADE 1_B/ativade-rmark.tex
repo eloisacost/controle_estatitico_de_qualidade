@@ -1,0 +1,456 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Controle Estatístico de Qualidade - Lista 1\_B},
+  pdfauthor={Eloísa da Silva Costa},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Controle Estatístico de Qualidade - Lista 1\_B}
+\author{Eloísa da Silva Costa}
+\date{2025-08-22}
+
+\begin{document}
+\maketitle
+
+\subsection{Questão 1.}\label{questuxe3o-1.}
+
+Os limites de especificação para o comprimento de uma peça são 20 e 21
+mm. Uma amostra de 40 peças, tomada no mês de agosto, forneceu os
+valores apresentados na Tabela.Outra amostra de 50 peças, tomada no mês
+de setembro, forneceu os valores apresentados na Tabela abaixo. Faça um
+histograma para cada amostra. Trace os limites de especificação. Compare
+e discuta. Será necessário fazer ajuste a média ou dispersão em ambas
+amostras. Obs.: Para que os histogramas possam ser comparados coloque,
+no eixo das ordenadas, as frequências relativas.
+
+\subsection{1. Dados}\label{dados}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Dados de Agosto}
+\NormalTok{agosto }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
+  \FloatTok{20.32}\NormalTok{,}\FloatTok{20.73}\NormalTok{,}\FloatTok{20.49}\NormalTok{,}\FloatTok{20.62}\NormalTok{,}\FloatTok{20.51}\NormalTok{,}\FloatTok{20.59}\NormalTok{,}\FloatTok{20.60}\NormalTok{,}\FloatTok{20.35}\NormalTok{,}
+  \FloatTok{20.65}\NormalTok{,}\FloatTok{20.78}\NormalTok{,}\FloatTok{20.64}\NormalTok{,}\FloatTok{20.62}\NormalTok{,}\FloatTok{20.27}\NormalTok{,}\FloatTok{20.56}\NormalTok{,}\FloatTok{20.52}\NormalTok{,}\FloatTok{20.49}\NormalTok{,}
+  \FloatTok{20.26}\NormalTok{,}\FloatTok{20.57}\NormalTok{,}\FloatTok{20.59}\NormalTok{,}\FloatTok{20.50}\NormalTok{,}\FloatTok{20.47}\NormalTok{,}\FloatTok{20.53}\NormalTok{,}\FloatTok{20.47}\NormalTok{,}\FloatTok{20.60}\NormalTok{,}
+  \FloatTok{20.57}\NormalTok{,}\FloatTok{20.61}\NormalTok{,}\FloatTok{20.38}\NormalTok{,}\FloatTok{20.60}\NormalTok{,}\FloatTok{20.41}\NormalTok{,}\FloatTok{20.55}\NormalTok{,}\FloatTok{20.53}\NormalTok{,}\FloatTok{20.59}\NormalTok{,}
+  \FloatTok{20.58}\NormalTok{,}\FloatTok{20.21}\NormalTok{,}\FloatTok{20.77}\NormalTok{,}\FloatTok{20.38}\NormalTok{,}\FloatTok{20.46}\NormalTok{,}\FloatTok{20.83}\NormalTok{,}\FloatTok{20.58}\NormalTok{,}\FloatTok{20.52}
+\NormalTok{)}
+
+\CommentTok{\# Dados de Setembro}
+\NormalTok{setembro }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
+  \FloatTok{20.14}\NormalTok{,}\FloatTok{20.77}\NormalTok{,}\FloatTok{20.16}\NormalTok{,}\FloatTok{19.99}\NormalTok{,}\FloatTok{20.12}\NormalTok{,}\FloatTok{20.25}\NormalTok{,}\FloatTok{20.30}\NormalTok{,}\FloatTok{20.14}\NormalTok{,}
+  \FloatTok{20.14}\NormalTok{,}\FloatTok{20.25}\NormalTok{,}\FloatTok{20.43}\NormalTok{,}\FloatTok{20.51}\NormalTok{,}\FloatTok{20.16}\NormalTok{,}\FloatTok{20.41}\NormalTok{,}\FloatTok{20.65}\NormalTok{,}\FloatTok{20.23}\NormalTok{,}
+  \FloatTok{20.18}\NormalTok{,}\FloatTok{20.38}\NormalTok{,}\FloatTok{20.22}\NormalTok{,}\FloatTok{20.25}\NormalTok{,}\FloatTok{20.18}\NormalTok{,}\FloatTok{20.38}\NormalTok{,}\FloatTok{20.25}\NormalTok{,}\FloatTok{20.49}\NormalTok{,}
+  \FloatTok{20.35}\NormalTok{,}\FloatTok{20.25}\NormalTok{,}\FloatTok{20.40}\NormalTok{,}\FloatTok{20.29}\NormalTok{,}\FloatTok{20.27}\NormalTok{,}\FloatTok{20.62}\NormalTok{,}\FloatTok{20.58}\NormalTok{,}\FloatTok{20.19}\NormalTok{,}
+  \FloatTok{20.72}\NormalTok{,}\FloatTok{20.72}\NormalTok{,}\FloatTok{20.25}\NormalTok{,}\FloatTok{20.11}\NormalTok{,}\FloatTok{20.49}\NormalTok{,}\FloatTok{20.40}\NormalTok{,}\FloatTok{20.31}\NormalTok{,}\FloatTok{20.20}\NormalTok{,}
+  \FloatTok{20.16}\NormalTok{,}\FloatTok{20.48}\NormalTok{,}\FloatTok{20.64}\NormalTok{,}\FloatTok{20.18}\NormalTok{,}\FloatTok{20.52}\NormalTok{,}\FloatTok{20.60}\NormalTok{,}\FloatTok{20.53}\NormalTok{,}\FloatTok{20.60}\NormalTok{,}
+  \FloatTok{19.95}\NormalTok{,}\FloatTok{20.40}
+\NormalTok{)}
+
+\CommentTok{\# Limites de especificação dado na questão }
+\NormalTok{LIE }\OtherTok{\textless{}{-}} \FloatTok{20.00}
+\NormalTok{LSE }\OtherTok{\textless{}{-}} \FloatTok{21.00}
+
+
+\FunctionTok{range}\NormalTok{(agosto)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 20.21 20.83
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{range}\NormalTok{(setembro)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 19.95 20.77
+\end{verbatim}
+
+Inseri os vetores com os comprimentos coletados de cada mês. Defini os
+limites de especificação informados no enunciado. Definindo esses
+limites, vou traçar as linhas no histograma e calcular as proporções de
+peças dentro ou fora do padrão.
+
+\subsection{2. Tabelas de Frequência}\label{tabelas-de-frequuxeancia}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Usando o método de Sturges}
+\NormalTok{tabela\_agosto }\OtherTok{\textless{}{-}} \FunctionTok{fdt}\NormalTok{(agosto, }\AttributeTok{breaks =} \StringTok{"Sturges"}\NormalTok{)}
+\NormalTok{tabela\_setembro }\OtherTok{\textless{}{-}} \FunctionTok{fdt}\NormalTok{(setembro, }\AttributeTok{breaks =} \StringTok{"Sturges"}\NormalTok{)}
+
+\CommentTok{\# Exibindo as tabelas}
+\NormalTok{tabela\_agosto}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     Class limits  f   rf rf(%) cf cf(%)
+##  [20.008,20.155)  0 0.00   0.0  0   0.0
+##  [20.155,20.302)  3 0.07   7.5  3   7.5
+##   [20.302,20.45)  5 0.12  12.5  8  20.0
+##   [20.45,20.597) 20 0.50  50.0 28  70.0
+##  [20.597,20.744)  9 0.22  22.5 37  92.5
+##  [20.744,20.891)  3 0.07   7.5 40 100.0
+##  [20.891,21.038)  0 0.00   0.0 40 100.0
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tabela\_setembro}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     Class limits  f   rf rf(%) cf cf(%)
+##   [19.75,19.926)  0 0.00     0  0     0
+##  [19.926,20.101)  2 0.04     4  2     4
+##  [20.101,20.276) 22 0.44    44 24    48
+##  [20.276,20.452) 11 0.22    22 35    70
+##  [20.452,20.627) 10 0.20    20 45    90
+##  [20.627,20.802)  5 0.10    10 50   100
+##  [20.802,20.978)  0 0.00     0 50   100
+\end{verbatim}
+
+Utilizei o comando breaks = ``Sturges'', com esse comando consigo
+definir automaticamente o número de classes com base no tamanho da
+amostra. Assim gerei as tabelas de frequência por classes. Para depois,
+criar os histogramas com frênqucia relativa, conforme o enunciado
+solicita.
+
+\subsection{3. Histogramas com frequência
+relativa}\label{histogramas-com-frequuxeancia-relativa}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Histograma {-} Agosto}
+\FunctionTok{plot}\NormalTok{(tabela\_agosto, }\AttributeTok{type =} \StringTok{"fh"}\NormalTok{, }\AttributeTok{main =} \StringTok{"Histograma {-} Agosto"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Frequência Relativa"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =}\NormalTok{ LIE, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =}\NormalTok{ LSE, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =} \FloatTok{20.5}\NormalTok{ , }\AttributeTok{col=}\StringTok{"blue"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =} \FloatTok{20.5325}\NormalTok{ , }\AttributeTok{col=}\StringTok{"black"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(LIE, }\FloatTok{0.2}\NormalTok{, }\StringTok{"LIE"}\NormalTok{, }\AttributeTok{pos =} \DecValTok{4}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(LSE, }\FloatTok{0.2}\NormalTok{, }\StringTok{"LSE"}\NormalTok{, }\AttributeTok{pos =} \DecValTok{4}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{ativade-rmark_files/figure-latex/unnamed-chunk-3-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Histograma {-} Setembro}
+\FunctionTok{plot}\NormalTok{(tabela\_setembro, }\AttributeTok{type =} \StringTok{"fh"}\NormalTok{, }\AttributeTok{main =} \StringTok{"Histograma {-} Setembro"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Frequência Relativa"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =}\NormalTok{ LIE, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =}\NormalTok{ LSE, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =} \FloatTok{20.5}\NormalTok{ , }\AttributeTok{col=}\StringTok{"blue"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =} \FloatTok{20.3438}\NormalTok{ , }\AttributeTok{col=}\StringTok{"black"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+
+\FunctionTok{text}\NormalTok{(LIE, }\FloatTok{0.2}\NormalTok{, }\StringTok{"LIE"}\NormalTok{, }\AttributeTok{pos =} \DecValTok{4}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(LSE, }\FloatTok{0.2}\NormalTok{, }\StringTok{"LSE"}\NormalTok{, }\AttributeTok{pos =} \DecValTok{4}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{ativade-rmark_files/figure-latex/unnamed-chunk-3-2.pdf}}
+
+Para gerar os histogramas, utilizei a função type = ``fh'', indicando um
+histograma com frequência relativa (h). Visto que, o enunciado deseja
+comparar os meses.
+
+Tracei linhas verticais vermelhas nos valores 20 mm e 21 mm, adicionei
+rótulos ``LIE'' e ``LSE'' próximos às linhas. Melhorando a compreensão
+visual no gráfico.
+
+\subsection{4. Estatísticas
+Descritivas}\label{estatuxedsticas-descritivas}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Média e desvio padrão}
+\NormalTok{media\_agosto }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(agosto)}
+\NormalTok{dp\_agosto }\OtherTok{\textless{}{-}} \FunctionTok{sd}\NormalTok{(agosto)}
+
+\NormalTok{media\_setembro }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(setembro)}
+\NormalTok{dp\_setembro }\OtherTok{\textless{}{-}} \FunctionTok{sd}\NormalTok{(setembro)}
+
+\FunctionTok{data.frame}\NormalTok{(}
+\NormalTok{  Mês }\OtherTok{=} \FunctionTok{c}\NormalTok{(}\StringTok{"Agosto"}\NormalTok{, }\StringTok{"Setembro"}\NormalTok{),}
+\NormalTok{  Média }\OtherTok{=} \FunctionTok{c}\NormalTok{(media\_agosto, media\_setembro),}
+  \StringTok{\textasciigrave{}}\AttributeTok{Desvio Padrão}\StringTok{\textasciigrave{}} \OtherTok{=} \FunctionTok{c}\NormalTok{(dp\_agosto, dp\_setembro)}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##        Mês   Média Desvio.Padrão
+## 1   Agosto 20.5325     0.1367714
+## 2 Setembro 20.3438     0.1977619
+\end{verbatim}
+
+Foi calculado a média e o desvio padrão das amostras. Ao gerar, a média
+mostra o centro do processo, e o desvio padrão indica a dispersão. Essa
+análise é essencial para avaliar se o processo precisa ser centralizado
+ou ajustado.
+
+\subsection{5. Proporção de peças dentro da
+especificação}\label{proporuxe7uxe3o-de-peuxe7as-dentro-da-especificauxe7uxe3o}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Função para calcular proporção de conformidade}
+\NormalTok{calc\_conformidade }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(media, dp, LIE, LSE) \{}
+\NormalTok{  z1 }\OtherTok{\textless{}{-}}\NormalTok{ (LIE }\SpecialCharTok{{-}}\NormalTok{ media) }\SpecialCharTok{/}\NormalTok{ dp}
+\NormalTok{  z2 }\OtherTok{\textless{}{-}}\NormalTok{ (LSE }\SpecialCharTok{{-}}\NormalTok{ media) }\SpecialCharTok{/}\NormalTok{ dp}
+\NormalTok{  p }\OtherTok{\textless{}{-}} \FunctionTok{pnorm}\NormalTok{(z2) }\SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(z1)}
+\NormalTok{  defeituosos }\OtherTok{\textless{}{-}}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p) }\SpecialCharTok{*} \DecValTok{100}
+  \FunctionTok{list}\NormalTok{(}\AttributeTok{p =}\NormalTok{ p }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\AttributeTok{defeituosos =}\NormalTok{ defeituosos)}
+\NormalTok{\}}
+
+\NormalTok{conf\_agosto }\OtherTok{\textless{}{-}} \FunctionTok{calc\_conformidade}\NormalTok{(media\_agosto, dp\_agosto, LIE, LSE)}
+\NormalTok{conf\_setembro }\OtherTok{\textless{}{-}} \FunctionTok{calc\_conformidade}\NormalTok{(media\_setembro, dp\_setembro, LIE, LSE)}
+
+\FunctionTok{data.frame}\NormalTok{(}
+\NormalTok{  Mês }\OtherTok{=} \FunctionTok{c}\NormalTok{(}\StringTok{"Agosto"}\NormalTok{, }\StringTok{"Setembro"}\NormalTok{),}
+  \StringTok{\textasciigrave{}}\AttributeTok{\% Dentro das Especificações}\StringTok{\textasciigrave{}} \OtherTok{=} \FunctionTok{c}\NormalTok{(conf\_agosto}\SpecialCharTok{$}\NormalTok{p, conf\_setembro}\SpecialCharTok{$}\NormalTok{p),}
+  \StringTok{\textasciigrave{}}\AttributeTok{\% Defeituosos}\StringTok{\textasciigrave{}} \OtherTok{=} \FunctionTok{c}\NormalTok{(conf\_agosto}\SpecialCharTok{$}\NormalTok{defeituosos, conf\_setembro}\SpecialCharTok{$}\NormalTok{defeituosos)}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##        Mês X..Dentro.das.Especificações X..Defeituosos
+## 1   Agosto                     99.96353     0.03647178
+## 2 Setembro                     95.84815     4.15184899
+\end{verbatim}
+
+Transformei os limites em valores Z (escala padrão). Para usar, a função
+pnorm() para calcular a probabilidade de uma peça cair entre os limites,
+assumindo distribuição normal. O valor final representa a proporção de
+peças dentro da especificação.
+
+Calculei o complemento da proporção dentro dos limites. Multiplicando
+por 100 para expressar em porcentagem de defeituosos.
+
+Isso responde diretamente ao objetivo do enunciado: saber se o processo
+está gerando muita peça fora do padrão.
+
+\subsection{6. Conclusão}\label{conclusuxe3o}
+
+Em agosto, o processo está bem centrado (média ≈ 20.53 mm) e apresenta
+baixa variabilidade, com praticamente todas as peças dentro dos limites.
+
+Em setembro, o processo apresenta média deslocada (≈ 20.33 mm) e maior
+variabilidade, resultando em uma proporção maior de peças fora da
+especificação.
+
+Portanto,
+
+\begin{itemize}
+\item
+  Para setembro: ajuste da média (centro do processo) e, se possível,
+  redução da dispersão.
+\item
+  Para agosto: manter o controle, pois o processo está dentro dos
+  padrões.
+\end{itemize}
+
+\subsection{Questão 2.}\label{questuxe3o-2.}
+
+Numa fábrica, os diâmetros dos parafusos são normalmente distribuídos
+\(X \sim \mathcal{N}(0{,}604;\ 0{,}003^2)\) se as especificações dos
+diâmetros são 0,600 ± 0,003. Qual a porcentagem de parafusos defeituosos
+produzidos.
+
+\subsection{1. Definindo os
+parâmetros}\label{definindo-os-paruxe2metros}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mu }\OtherTok{\textless{}{-}} \FloatTok{0.604}       \CommentTok{\# média do processo}
+\NormalTok{sigma }\OtherTok{\textless{}{-}} \FloatTok{0.003}    \CommentTok{\# desvio padrão}
+\NormalTok{LIE }\OtherTok{\textless{}{-}} \FloatTok{0.597}      \CommentTok{\# limite inferior de especificação}
+\NormalTok{LSE }\OtherTok{\textless{}{-}} \FloatTok{0.603}      \CommentTok{\# limite superior de especificação}
+\end{Highlighting}
+\end{Shaded}
+
+De acordo com as informações dadas no enunciado.
+
+\subsection{2. Calculando os valores Z, para
+padronizar}\label{calculando-os-valores-z-para-padronizar}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{z1 }\OtherTok{\textless{}{-}}\NormalTok{ (LIE }\SpecialCharTok{{-}}\NormalTok{ mu) }\SpecialCharTok{/}\NormalTok{ sigma  }\CommentTok{\# z do limite inferior}
+\NormalTok{z2 }\OtherTok{\textless{}{-}}\NormalTok{ (LSE }\SpecialCharTok{{-}}\NormalTok{ mu) }\SpecialCharTok{/}\NormalTok{ sigma  }\CommentTok{\# z do limite superior}
+
+\NormalTok{z1  }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] -2.333333
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{z2  }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] -0.3333333
+\end{verbatim}
+
+Transformei os limites de especifição em valores Z, padronizando. Para
+usar a tabela da normal padrão. Com esses resultados, temos que, um
+diâmetro de 0.597 mm está a 2,33 desvios abaixo da média e um diâmetro
+de 0.603 mm está a 0,33 desvios abaixo da média.
+
+\subsection{3. Calculando a proporção de parafusos dentro das
+especificações}\label{calculando-a-proporuxe7uxe3o-de-parafusos-dentro-das-especificauxe7uxf5es}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p }\OtherTok{\textless{}{-}} \FunctionTok{pnorm}\NormalTok{(z2) }\SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(z1)}
+\NormalTok{p  }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 0.359626
+\end{verbatim}
+
+Como padronizei antes, usei a função pnorm() para calcular a área entre
+dois valores Z, no caso a proporção de peças boas. Onde o resultado se
+deu, 0.359626, ou seja, 35,96\% das peças estão dentro da faixa da
+esquerda.
+
+\subsection{4. Calculei a porcetagem de peças
+defeituosas}\label{calculei-a-porcetagem-de-peuxe7as-defeituosas}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p\_defeituosos }\OtherTok{\textless{}{-}}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p) }\SpecialCharTok{*} \DecValTok{100}
+\NormalTok{p\_defeituosos  }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 64.0374
+\end{verbatim}
+
+Feito o complemento, tudo que não está dentro dos limites, considerei
+defeituoso. Então, temos 64,03\% de peças defeituosas.
+
+\subsection{5. Conclusão}\label{conclusuxe3o-1}
+
+A fábrica está produzindo parafusos com uma média de 0,604 mm, ou seja,
+um pouco acima do ideal 0,600 mm. Com isso, apenas 35,96\% das peças
+estão dentro das especificações --- o resto (64,03\%) está fora do
+padrão e pode ser descartado. Com esse resultado, posso considerar que o
+processo está mal ajustado.
+
+\end{document}

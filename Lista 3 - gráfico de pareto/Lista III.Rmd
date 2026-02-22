@@ -1,0 +1,110 @@
+---
+title: "Lista III - Controle Estatístico de Qualidade"
+author: "Eloísa da Silva Costa"
+editor_options: 
+markdown: 
+wrap: 72
+---
+
+```{r echo=FALSE, message=FALSE, warning=FALSE, paged.print=FALSE}
+
+library(qcc)
+library(readxl)
+library(dplyr)
+
+```
+
+# Questão 1 
+
+Considerando que uma companhia de seguros, empregando a folha de verificação construída,
+tenha obtido os dados apresentados na Tabela dada na questão, referentes à ocorrência de erros no preenchimento de formulários de apólices de seguro, durante uma semana de trabalho. Foi construido os gráficos de pareto, interpretados e com conclusões.
+
+## Gráfico de Pareto Formulário 1 e 2 
+
+```{r echo=FALSE, message=FALSE, warning=FALSE, paged.print=FALSE}
+
+dados <- read_excel("C:/Users/Elô/Documents/UEPB/CONTROLE ESTATISTICO DE QUALIDADE/Lista 3 - gráfico de pareto/dados para o grafico de pareto.xlsx")
+
+
+dados_form <- dados %>%
+  group_by(Formulario, Defeito) %>%
+  summarise(quantidade = sum(quantidade), .groups = "drop")
+
+
+for(f in unique(dados_form$Formulario)){
+  
+  subset_dados <- dados_form %>%
+    filter(Formulario == f) %>%
+    arrange(desc(quantidade))
+  
+  pareto.chart(subset_dados$quantidade,
+               names = subset_dados$Defeito,
+               ylab = "Frequência",
+               main = paste("Gráfico de Pareto - Formulário:", f))
+}
+
+```
+
+## Conclusões formulário 1:
+
+Prioridade de resolução: Com base no gráfico de Pareto, os defeitos C e E são os mais prevalentes e, portanto, devem ser tratados primeiro. A resolução dessas questões terá o maior impacto na melhoria do processo ou produto.
+
+Defeito D e A: O Defeito D apresenta uma ocorrência muito baixa, o que pode sugerir que é um problema menor, enquanto o Defeito A pode ser desconsiderado temporariamente, já que não ocorre.
+
+Distribuição: O gráfico mostra que uma pequena parte dos defeitos (C e E) representa uma grande parte das ocorrências, o que segue a Lei de Pareto (80/20), onde aproximadamente 80% dos problemas podem ser causados por 20% das causas.
+
+## Conclusões formulário 2:
+
+Prioridade de resolução: Com base no gráfico de Pareto, os defeitos C e B são os mais prevalentes e devem ser tratados primeiro. A resolução desses problemas terá o maior impacto na melhoria do processo ou produto.
+
+Defeito C apresenta o maior número de ocorrências (52), o que o coloca como o defeito mais crítico e com a maior necessidade de intervenção.
+
+Defeito B, com 17 ocorrências, também deve ser tratado em seguida, embora tenha um impacto menor que C.
+
+Defeito D e A: O Defeito D, com apenas 1 ocorrência, é um problema menor e de baixa prioridade, enquanto o Defeito A, com 0 ocorrências, pode ser desconsiderado por ora. Não há necessidade de dedicar recursos significativos a esses defeitos.
+
+Distribuição: O gráfico evidencia uma distribuição desigual, onde a maioria das ocorrências se concentra nos defeitos C e B. Esse padrão é uma aplicação clássica da Lei de Pareto (80/20), onde 80% dos problemas podem ser causados por apenas 20% das causas.
+
+Ao focar na resolução dos defeitos C e B, é possível reduzir significativamente o impacto geral das falhas.
+
+## Gráfico de pareto separado por operador 
+
+```{r echo=FALSE, message=FALSE, warning=FALSE, paged.print=FALSE}
+
+# Agrupar por Formulário, Operador e Defeito
+dados_form_op <- dados %>%
+  group_by(Formulario, Operador, Defeito) %>%
+  summarise(quantidade = sum(quantidade), .groups = "drop")
+
+
+for(f in unique(dados_form_op$Formulario)){
+  
+  dados_f <- dados_form_op %>% filter(Formulario == f)
+  
+  for(op in unique(dados_f$Operador)){
+    
+    subset_dados <- dados_f %>%
+      filter(Operador == op) %>%
+      arrange(desc(quantidade))
+    
+    pareto.chart(subset_dados$quantidade,
+                 names = subset_dados$Defeito,
+                 ylab = "Frequência",
+                 main = paste("Pareto - Formulário:", f, "| Operador:", op))
+  }
+}
+```
+
+## Conclusões 
+
+Nos gráficos de Pareto por operador, observamos que todos enfrentam dificuldades, especialmente na Categoria C. No entanto, o impacto dos erros secundários varia entre os operadores:
+
+- Alguns apresentam mais ocorrências na Categoria E;
+
+- Outros enfrentam mais problemas na Categoria B;
+
+- Já as Categorias A e D aparecem com baixa frequência em todos os casos.
+
+Essas diferenças indicam que, além de priorizar ações corretivas para a Categoria C de maneira geral, seria vantajoso investir em treinamentos específicos para cada operador, focando nos tipos de erros que cada um comete com mais frequência.
+
+Com essa abordagem, podemos reduzir significativamente os problemas, atuando de forma eficaz tanto no ponto crítico, que é a Categoria C, quanto nos ajustes individuais necessários para cada operador.

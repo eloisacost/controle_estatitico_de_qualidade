@@ -1,0 +1,95 @@
+
+---
+title: "Lista - VI"
+subtitle: "Controle Estatístico de Qualidade"
+author: "Eloísa da Silva Costa"
+date: ""
+output: 
+  html_document:
+    theme: cosmo
+    toc: false
+    toc_float: false
+---
+
+---
+
+### Questão 1: Indústria Farmacêutica 
+
+**Objetivo:** Construir o Gráfico $p$ para monitorar erros de embalagem com tamanho de amostra constante ($n=200$) ao longo de 15 dias de produção.
+
+---
+
+#### Geração do Gráfico p 
+
+```{r, include=TRUE, echo=TRUE, message=FALSE, warning=FALSE}
+
+# Carregando a biblioteca necessária
+library(qcc)
+
+# Dados de erros (defeitos) nos 15 dias
+erros_f<- c(22, 25, 17, 18, 37, 29, 21, 17, 20, 25, 8, 24, 29, 18, 22)
+
+# O tamanho da amostra é constante (200 para os 15 dias)
+n_amostra_f <- rep(200, 15)
+
+# Construção do Gráfico de Controle p
+grafico_p_f <- qcc(erros_f, sizes = n_amostra_f, type = "p", 
+                          title = "Gráfico p - Erros de Embalagem (Amostra Constante)",
+                          xlab = "Dia de Verificação", ylab = "Proporção de Erros")
+
+# Exibindo Limites de Controle
+cat("Proporção Média de Erros (p-barra):", grafico_p_f$center, "\n")
+cat("LIC:", grafico_p_f$limits[1, 1], "| LSC:", grafico_p_f$limits[1, 2], "\n")
+
+```
+
+### Análise do Gráfico p 
+
+Com base nos dados coletados durante 15 dias, a proporção média de erros de embalagem é de aproximadamente $\bar{p} = 0,1106$ (ou $11,06\%$). 
+
+Observando o gráfico, nota-se que dois pontos violam os limites de controle:
+1. **O dia 5**, ultrapassando o Limite Superior de Controle. Isso indica uma causa especial que deteriorou a qualidade da produção neste dia (falha mecânica, erro de operador, etc.).
+2. **O dia 11**, caindo abaixo do Limite Inferior de Controle. Estatisticamente, este é um ponto fora de controle, mas sob a ótica da qualidade, representa uma melhoria excepcional. A causa dessa redução de erros deve ser investigada para tentar ser incorporada como padrão no processo.
+
+**Conclusão:** O processo **não** se encontra sob controle estatístico. Ações corretivas devem ser aplicadas em relação ao dia 5 e investigações de melhoria devem ser feitas sobre o dia 11.
+
+---
+
+### Questão 2: Fábrica de Pára-brisas 
+
+**Objetivo:** Construir a carta $p$ para definir quando inspecionar um lote inteiro de pára-brisas em casos de arranhões ou bolhas, possuindo tamanhos de lotes (amostras) variáveis.
+
+---
+
+#### Geração do Gráfico p 
+
+```{r, include=TRUE, echo=TRUE, message=FALSE, warning=FALSE}
+
+# Dados de defeitos em 20 amostras
+defeitos_vidros <- c(20, 18, 14, 16, 13, 29, 21, 14, 6, 6, 7, 7, 9, 5, 8, 9, 9, 10, 9, 10)
+
+# Tamanho das amostras (Variável)
+tamanho_lote <- c(98, 104, 97, 99, 97, 102, 104, 101, 55, 48, 50, 53, 56, 49, 56, 53, 52, 51, 52, 47)
+
+# Construção do Gráfico de Controle p para amostras com tamanhos diferentes
+grafico_p_vidros <- qcc(defeitos_vidros, sizes = tamanho_lote, type = "p", 
+                        title = "Gráfico p - Pára-brisas Rejeitados (Amostra Variável)",
+                        xlab = "Amostra", ylab = "Proporção de Rejeição")
+
+# Mostrando a Proporção Média de Defeitos global do processo
+cat("Proporção Média Global (p-barra):", grafico_p_vidros$center, "\n")
+
+
+```
+
+### Análise do Gráfico p 
+
+O processo de inspeção de pára-brisas apresenta tamanhos de amostra variáveis (flutuando de 47 a 104 itens). Consequentemente, a largura dos limites de controle a $\pm 3\sigma$ varia inversamente ao tamanho da amostra.
+
+A proporção média global de rejeição é de aproximadamente $\bar{p} = 0,1657$ (ou $16,57\%$). 
+
+Ao plotar os dados, nota-se que a **Amostra 6** apresentou uma taxa de rejeição acentuada, ultrapassando significativamente o seu Limite Superior de Controle específico. 
+
+**Conclusão:** O processo apresenta instabilidade e encontra-se fora de controle estatístico. A política de inspeção de $100\%$ do lote recomendada no enunciado deveria ter sido ativada na Amostra 6, bloqueando o lote para evitar que pára-brisas defeituosos seguissem para o cliente. As causas especiais que geraram o excesso de bolhas/arranhões neste lote devem ser investigadas e tratadas.
+
+---

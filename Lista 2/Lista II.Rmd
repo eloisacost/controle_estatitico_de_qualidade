@@ -1,0 +1,111 @@
+---
+title: "Lista II - Controle Estatístico de Qualidade"
+author: "Eloísa S. Costa"
+date: "`r Sys.Date()`"
+output: rmdformats::robobook
+editor_options: 
+markdown: 
+wrap: 72
+---
+
+```{r echo=FALSE, message=FALSE, warning=FALSE, paged.print=FALSE}
+library(ggplot2)
+```
+
+# Questão 1
+
+```{r echo=FALSE, message=FALSE, warning=FALSE, paged.print=FALSE}
+# Tabela 1: Desempenho Médio dos Corretores em Função dos Dias de Treinamento
+dias_treinamento <- c(1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0)
+desempenho <- c(40, 51, 60, 70, 80, 86, 88, 90, 94)
+
+# Criando o data frame para Tabela 1
+tabela1 <- data.frame(
+  Grupo = 1:9,
+  Dias_de_Treinamento = dias_treinamento,
+  Desempenho = desempenho
+)
+
+# Exibindo a tabela
+print("Tabela 1: Desempenho Médio dos Grupos de Corretores em Função do Número de Dias de Treinamento")
+print(tabela1)
+
+```
+
+**(a)** Construir o diagrama de dispersão para os dados coletados e interprete-o.
+
+```{r echo=FALSE, message=FALSE, warning=FALSE, paged.print=FALSE}
+# Criar um data frame
+dados <- data.frame(Dias = dias_treinamento, Desempenho = desempenho)
+
+# Plotar o gráfico de dispersão
+ggplot(dados, aes(x = Dias, y = Desempenho)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE, col = "blue") +
+  ggtitle("Diagrama de Dispersão: Dias de Treinamento vs. Desempenho") +
+  xlab("Dias de Treinamento") +
+  ylab("Desempenho") +
+  theme_minimal()
+```
+
+## Conclusões
+
+O gráfico de dispersão apresentado mostra a relação entre o número de dias de treinamento e o desempenho dos corretores, com os dados de nove grupos que foram submetidos a diferentes períodos de treinamento. A análise visual do gráfico revela uma clara tendência positiva, ou seja, à medida que o número de dias de treinamento aumenta, o desempenho dos corretores também tende a melhorar. Essa relação está evidenciada pela linha de regressão linear ajustada aos dados, que serve como uma estimativa da evolução do desempenho conforme o treinamento se intensifica.
+Portanto, com base na análise dos dados, pode-se concluir que aumentar a duração do treinamento dos corretores provavelmente resultará em uma melhoria no desempenho de vendas. Essa informação pode ser extremamente útil para a seguradora ao planejar o treinamento dos futuros corretores nas novas sucursais, pois reforça a importância de oferecer um tempo de treinamento adequado para maximizar o desempenho e alcançar os objetivos da empresa.
+
+**(b)** Qual é o número de dias de treinamento que a empresa seguradora deve utilizar para os
+corretores das outras sucursais que serão inauguradas?
+
+```{r echo=FALSE, message=FALSE, warning=FALSE, paged.print=FALSE}
+# Ajuste de um modelo de regressão linear
+modelo <- lm(Desempenho ~ Dias, data = dados)
+
+# Exibir o resumo do modelo
+summary(modelo)
+
+# Prever o desempenho para um novo valor de dias de treinamento
+previsao <- predict(modelo, newdata = data.frame(Dias = 3)) # Aqui estamos prevendo para 3 dias de treinamento
+previsao
+```
+
+## Conclusões
+
+O modelo de regressão linear indica que para cada dia de treinamento adicional, o desempenho dos corretores aumenta em 13,5 pontos. Com base no modelo, para alcançar um desempenho de 80 pontos, é necessário aproximadamente 3,5 dias de treinamento. O modelo é altamente significativo, com 93,5% da variação no desempenho explicado pelos dias de treinamento, o que sugere que a duração do treinamento tem um forte impacto no desempenho.
+
+# Questão 2
+
+```{r echo=FALSE, message=FALSE, warning=FALSE, paged.print=FALSE}
+# Tabela 2: Percentagem de Quebra no Fatiamento de Peças de Presunto
+temperatura <- c(68.0, 68.2, 68.4, 68.6, 68.8, 69.0, 69.2, 69.4, 69.6, 69.8, 70.0)
+quebra <- c(0, 0, 0, 2, 4, 6, 8, 11, 14, 18, 18)
+
+# Criando o data frame para Tabela 2
+tabela2 <- data.frame(
+  Temperatura_Interna = temperatura,
+  Quebra_no_Fatiamento = quebra
+)
+
+# Exibindo a tabela
+print("Tabela 2: Percentagem de Quebra no Fatiamento de Peças de Presunto em Função da Temperatura Interna")
+print(tabela2)
+```
+
+**(a)** Quais foram as conclusões estabelecidas pela indústria?
+
+```{r echo=FALSE, message=FALSE, warning=FALSE, paged.print=FALSE}
+# Criar um data frame
+dados_quebra <- data.frame(Temperatura = temperatura, Quebra = quebra)
+
+# Plotar o gráfico de dispersão
+ggplot(dados_quebra, aes(x = Temperatura, y = Quebra)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE, col = "blue") +
+  ggtitle("Diagrama de Dispersão: Temperatura vs. Quebra no Fatiamento") +
+  xlab("Temperatura Interna (°C)") +
+  ylab("Percentagem de Quebra no Fatiamento (%)") +
+  theme_minimal()
+```
+
+## Conclusões
+
+O gráfico de dispersão mostra a relação entre a temperatura interna do presunto e a percentagem de quebra no fatiamento. A linha de regressão azul indica uma tendência positiva, ou seja, conforme a temperatura interna do presunto aumenta, a percentagem de quebra também cresce. Isso sugere que a temperatura é um fator significativo que impacta diretamente a qualidade do fatiamento. A correlação entre as variáveis é clara, o que pode levar a indústria a controlar melhor a temperatura para reduzir a quebra durante o processo de fatiamento.
